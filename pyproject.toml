@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "t1t2ne"
-version = "0.0.2.dev1"
+version = "0.0.2.dev2"
 description = ""
 requires-python = ">=3.10"
 dependencies = [
@@ -29,7 +29,15 @@ where = ['.']
 include = ['t1t2ne*']
 
 [tool.setuptools.package-data]
-t1ttune = ['*.txt', '*.md', '*.yaml', 'examples/**']
+t1t2ne = [
+    "*.txt",
+    "*.md",
+    "*.yaml",
+    "examples/*",
+    "examples/**/*",
+    "examples/**/**/*",
+    "examples/**/**/**/*",
+]
 
 [project.readme]
 file = "README.md"

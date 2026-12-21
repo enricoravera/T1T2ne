@@ -62,14 +62,18 @@ which, assuming that :math:`\tau_f` is of the order of picoseconds, and thus :ma
 
     J(\omega) \approx \frac{2}{5} S^2 \frac{\tau_c}{1 + (\omega \tau_c)^2} 
 
-For Intrinsically Disordered Proteins, several different motional models have been proposed (see `Salvi`_ for a review). In this software we have opted for the model proposed by `Parigi et al.`_, which assumes that the motion can be described through a slow motion, an intermediate motion and a fast motion. The slow motion is assumed to correspond to the tumbling of a protein of the same size of the one under study, and the order parameter of the slow motion is assumed to be small (e.g., 0.15). The intermediate motion is assumed to have a correlation time of a peptide of 20 residues (1.6 ns). The resulting spectral density function is then:
+For Intrinsically Disordered Proteins, several different motional models have been proposed (see `Salvi`_ for a review). In this software we have opted for the model proposed by `Parigi et al.`_, which assumes that the motion can be described through a slow motion, an intermediate motion and a fast motion. The slow motion is assumed to correspond to the tumbling of a protein of the same size of the one under study, and the order parameter of the slow motion is assumed to be small (0.15 by default). The intermediate motion is assumed to have a correlation time of 1.6 ns by default (`Rezaei-Ghaleh et al.`_), which can be changed with the ``--corr_window_idp`` option, that estimates it from the length in residues of the segment undergoing the motion. The resulting spectral density function is then:
 
 .. math::
 
     J(\omega) = \frac{2}{5} \left[ S^2_{slow} \frac{\tau_{slow}}{1 + (\omega \tau_{slow})^2} + (1 - S^2_{slow}) S^2_{int} \frac{\tau_{int}}{1 + (\omega \tau_{int})^2} + (1 - S^2_{slow}) (1 - S^2_{int}) \frac{\tau_{fast}}{1 + (\omega \tau_{fast})^2} \right]
 
+The order parameters are *nested*: :math:`S^2_{slow}` is the weight of the slow motion, and :math:`S^2_{int}` is the fraction of the remaining amplitude, :math:`1 - S^2_{slow}`, that decays with :math:`\tau_{int}`. The weights of the three Lorentzians are therefore :math:`S^2_{slow}`, :math:`(1 - S^2_{slow}) S^2_{int}` and :math:`(1 - S^2_{slow})(1 - S^2_{int})`, and they sum to one.
+This differs from the convention of `Rezaei-Ghaleh et al.`_, who report directly the three weights. For :math:`\alpha`-synuclein, after optimization against :sup:`15`\ N relaxation data, they are 0.15 (slow), 0.33 (intermediate) and 0.52 (fast), which in the nested convention correspond to :math:`S^2_{slow} = 0.15` and :math:`S^2_{int} = 0.33 / (1 - 0.15) \approx 0.39`.
+These are the default values used by the software (:math:`S^2_{slow} = 0.15`, :math:`S^2_{int} = 0.39`), and the correlation time of the fast motion is set to 10 ps.
+
 For a :sup:`15`\ N-:sup:`1`\ H pair, the relevant interactions are the dipolar coupling and the chemical shielding anisotropy.
-The dipolar coupling is described through the constants :math:`p` and :math:`\delta`.
+They are described through the constants :math:`p` and :math:`\delta`, respectively.
 
 .. math:: p = \frac{\mu_0 h \gamma_H \gamma_N}{16 \pi^2 r^3} 
 
@@ -82,16 +86,20 @@ Where:
     -   :math:`\gamma_H` is the gyromagnetic ratio of the proton in rad/s/T
     -   :math:`\gamma_N` is the gyromagnetic ratio of the nitrogen in rad/s/T
     -   :math:`r` is the distance between the nuclei in meters
-    -   :math:`\Delta \sigma` is the anisotropy of the chemical shielding tensor, which is a dimensionless quantity. For a N-H pair, it is around 160 ppm.
+    -   :math:`\Delta \sigma` is the anisotropy of the (axially symmetric) :sup:`15`\ N chemical shielding tensor, which is a dimensionless quantity (:math:`-160 \times 10^{-6}` by default, i.e. -160 ppm).
+
+Both :math:`p` and :math:`\delta` carry the sign of the gyromagnetic ratios involved. With respect to the constants :math:`d = \mu_0 h \gamma_H \gamma_N / (8 \pi^2 r^3)` and :math:`c_F = \Delta \sigma \gamma_N B / \sqrt{3}` commonly used by Fushman and coworkers, :math:`p = d/2` and :math:`\delta B = c_F / \sqrt{3}`: this is why the numerical prefactors in the equations below differ from those usually reported.
     
-The relaxation rates :math:`R_1`, :math:`R_2` and NOE enhancement factor :math:`\eta` at a given the magnetic field strength :math:`B` can be calculated as reported by `Fushman`_:
+The relaxation rates :math:`R_1`, :math:`R_2` and the steady-state heteronuclear NOE :math:`\eta` (the ratio between the signal intensities with and without saturation of :sup:`1`\ H) at a given the magnetic field strength :math:`B` can be calculated as reported by `Fushman`_:
 
 
 .. math:: R_1 = p^2 (J(\omega_H - \omega_N) + 6 J(\omega_H + \omega_N)) + 3 (\delta^2 B^2 + p^2) J(\omega_N)
 
 .. math:: R_2 = R_{ex} + \frac{1}{2} p^2 (J(\omega_H - \omega_N) + 6 J(\omega_H + \omega_N) + 6 J(\omega_H)) + \frac{1}{2} (\delta^2 B^2 + p^2) (4 J(0) + 3 J(\omega_N))
 
-.. math:: \eta = 1 - \frac{p^2 \gamma_H}{\gamma_N} \frac{6 J(\omega_H + \omega_N) - J(\omega_H - \omega_N)}{R_1}
+.. math:: \eta = 1 + \frac{p^2 \gamma_H}{\gamma_N} \frac{6 J(\omega_H + \omega_N) - J(\omega_H - \omega_N)}{R_1}
+
+where the gyromagnetic ratios are signed, so that :math:`\gamma_H / \gamma_N < 0` for a :sup:`15`\ N-:sup:`1`\ H pair.
 
 .. note::
 
@@ -100,25 +108,33 @@ The relaxation rates :math:`R_1`, :math:`R_2` and NOE enhancement factor :math:`
 Given the computed values of :math:`R_1`, :math:`R_2` and :math:`\eta`, it is possible to compute the an optimal sampling scheme for the experiments, as described by `Ferrage`_.
 
 The use of the symbol :math:`\eta` is quite unfortunate, as it also indicates the cross-correlated relaxation rates.
-For the cross-correlation between the dipolar coupling and the CSA, the rates are reported by `Salvi`_:
+For the cross-correlation between the dipolar coupling and the CSA, the rates are reported by `Salvi`_. Written in the notation used here:
    
-.. math:: \eta_z = \frac{1}{15} P_2(\cos\theta) p \delta B 6 J(\omega_X)
+.. math:: \eta_z = P_2(\cos\theta) \, p \, \delta \, B \, 6 J(\omega_N)
 
-.. math:: \eta_{xy} = \frac{1}{15} P_2(\cos\theta) p \delta B (4 J(0) + 3 J(\omega_X))
+.. math:: \eta_{xy} = P_2(\cos\theta) \, p \, \delta \, B \, \left[ 4 J(0) + 3 J(\omega_N) \right]
 
-where :math:`\theta` is the angle between the dipolar coupling and the CSA tensors, which for a N-H pair is around 17 degrees.
+where :math:`P_2(x) = (3x^2 - 1)/2` and :math:`\theta` is the angle between the N-H bond and the unique axis of the axially symmetric CSA tensor, which for a backbone N-H pair is around 17 degrees.
+With the definitions above no additional numerical prefactor is needed: for collinear tensors (:math:`\theta = 0`), :math:`\eta_z` and :math:`\eta_{xy}` are twice the geometric mean of the dipolar and CSA contributions to :math:`R_1` and :math:`R_2`, respectively.
+The product :math:`p \delta` is positive, so that :math:`\eta_{xy} > 0` for :math:`\theta \approx 17^\circ`, and the transverse relaxation rates of the TROSY and anti-TROSY components are :math:`R_2 - \eta_{xy}` and :math:`R_2 + \eta_{xy}`.
 
 `Goldman`_ noted that:
 
-.. math:: \eta_{red} = \dfrac{\eta_{xy}}{(3 cos^2 \theta - 1) p d} = 4 J(0) + 3 J(\omega_N)
+.. math:: \eta_{red} = \dfrac{2 \eta_{xy}}{(3 \cos^2 \theta - 1) \, p \, \delta \, B} = \dfrac{\eta_{xy}}{P_2(\cos\theta) \, p \, \delta \, B} = 4 J(0) + 3 J(\omega_N)
 
 From this relation and from the form of the spectral density function, it is possible to extract the correlation time of the system from the value of :math:`\eta_{xy}`. This is the rationale behind the TRACT experiment (`Lee et al. (2006)`_).
-Recently, `Robson et al. (2021)`_ have provided a closed-form expression to extract the correlation time from the value of :math:`\eta_{xy}` including the possibility to specify a value for the order parameter. The equation is reported in the original paper and is too long to be reproduced here. 
-We note that, while usually not advised, the same reasoning can be applied to extract the order parameter of an IDP:
+Recently, `Robson et al. (2021)`_ have provided a closed-form expression to extract the correlation time from the value of :math:`\eta_{xy}` including the possibility to specify a value for the order parameter. For a single Lorentzian with order parameter :math:`S^2`, the fast internal motions being neglected, the relation reads
+
+.. math:: \eta_{red} = \frac{2}{5} S^2 \tau_c \frac{7 + 4 \omega_N^2 \tau_c^2}{1 + \omega_N^2 \tau_c^2}
+
+which is a cubic equation in :math:`\tau_c`: its closed-form solution is reported in the original paper and is too long to be reproduced here.
+In the experiment, :math:`\eta_{xy} = (R_b - R_a)/2`, where :math:`R_a` and :math:`R_b` are the relaxation rates of the TROSY and of the anti-TROSY component, respectively.
+We note that, while usually not advised, the same reasoning can be applied to extract the order parameter of an IDP.
+Defining :math:`\mathcal{J}(\tau) = 4 J(0, \tau) + 3 J(\omega_N, \tau)`, where :math:`J(\omega, \tau) = \frac{2}{5} \frac{\tau}{1 + \omega^2 \tau^2}`, the condition :math:`\eta_{red} = 4 J(0) + 3 J(\omega_N)` with the spectral density of the IDP model above is solved for the order parameter of the intermediate motion:
 
 .. math::
 
-    S^2_{int} = \frac{\eta_{red} - 4(S^2_{slow} J(0, \tau_{slow}) + (1-S^2_{slow}) J(0, \tau_{fast})) - 3(S^2_{slow} J(\omega_N, \tau_{slow}) + (1-S^2_{slow}) J(\omega_N, \tau_{fast}))}{4(1-S^2_{slow})(J(0, \tau_{int}) - J(0, \tau_{fast})) + 3(1-S^2_{slow})(J(\omega_N, \tau_{int}) - J(\omega_N, \tau_{fast}))}
+    S^2_{int} = \frac{\eta_{red} - S^2_{slow} \mathcal{J}(\tau_{slow}) - (1-S^2_{slow}) \mathcal{J}(\tau_{fast})}{(1-S^2_{slow}) \left[ \mathcal{J}(\tau_{int}) - \mathcal{J}(\tau_{fast}) \right]}
 
 This closes the circle and allows to have a more robust estimate of the relaxation times and hence to obtain more meaningful delay lists, which in turn gives better experimental data. 
 
@@ -180,6 +196,7 @@ Where:
 
     .. _Lipari-Szabo: https://pubs.acs.org/doi/10.1021/ja00381a009
     .. _Parigi et al.: https://doi.org/10.1021/ja506820r
+    .. _Rezaei-Ghaleh et al.: https://doi.org/10.1002/anie.201808172
     .. _Ferrage: https://doi.org/10.1007/978-1-61779-480-3_9 
     .. _Fushman: https://pmc.ncbi.nlm.nih.gov/articles/PMC4361738/
     .. _Salvi: https://www.sciencedirect.com/science/article/pii/S0079656517300213

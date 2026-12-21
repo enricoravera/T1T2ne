@@ -1,0 +1,15 @@
+##TITLE= Audit trail, TopSpin 3.8.0
+##JCAMPDX= 5.01
+##ORIGIN= Bruker BioSpin GmbH
+##OWNER= nmrsu
+$$ /opt/DATASETS/data/nmrsu/nmr/260324_Ubq_t1t2ne/3/pdata/1/auditp.txt
+##AUDIT TRAIL=  $$ (NUMBER, WHEN, WHO, WHERE, PROCESS, VERSION, WHAT)
+(   1,<2026-03-24 15:50:36.275 +0100>,<nmrsu>,<av600.intranet.nmr>,<proc1d>,<TopSpin 3.8.0>,
+      <Start of raw data processing
+       efp LB = 5 FT_mod = 6 PKNL = 1 PHC0 = 150.179 PHC1 = 36.04544 SI = 32K 
+       data hash MD5: 32K
+       B3 F6 64 00 A9 46 E3 8D 8B 8F 4A 9B 5D 9B 37 58>)
+##END=
+
+$$ hash MD5
+$$ F1 D2 01 C9 44 05 F1 AC 82 85 EC 68 51 DA 13 BF

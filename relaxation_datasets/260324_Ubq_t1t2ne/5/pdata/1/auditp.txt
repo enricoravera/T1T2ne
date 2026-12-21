@@ -1,0 +1,39 @@
+##TITLE= Audit trail, TopSpin 3.8.0
+##JCAMPDX= 5.01
+##ORIGIN= Bruker BioSpin GmbH
+##OWNER= nmrsu
+$$ /opt/DATASETS/data/nmrsu/nmr/260324_Ubq_t1t2ne/5/pdata/1/auditp.txt
+##AUDIT TRAIL=  $$ (NUMBER, WHEN, WHO, WHERE, PROCESS, VERSION, WHAT)
+(   1,<2026-03-24 16:13:14.238 +0100>,<nmrsu>,<av600.intranet.nmr>,<proc2d>,<TopSpin 3.8.0>,
+      <Start of raw data processing
+       xfb F2: SI = 4K BC_mod = 4 WDW = 4 SSB = 2 FT_mod = 6 PKNL = 1 PHC0 = 90 PHC1 = 0 F1: SI = 512 WDW = 4 SSB = 2 FT_mod = 6 FCOR = 0.5 PHC0 = 0 PHC1 = 0
+       data hash MD5: 4K * 512
+       35 07 26 55 94 15 37 AC 1E 06 5F EA E8 5F 64 85>)
+(   2,<2026-03-24 16:16:11.997 +0100>,<nmrsu>,<av600.intranet.nmr>,<proc2d>,<TopSpin 3.8.0>,
+      <Start of raw data processing
+       xf2 F2: SI = 4K BC_mod = 4 WDW = 4 SSB = 2 FT_mod = 6 PKNL = 1 PHC0 = 90 PHC1 = 0 F1: SI = 512
+       data hash MD5: 4K * 512
+       34 D3 FA BE 11 06 6F 0E 45 BE D6 68 C4 78 F1 37>)
+(   3,<2026-03-24 16:43:48.498 +0100>,<nmrsu>,<av600.intranet.nmr>,<proc2d>,<TopSpin 3.8.0>,
+      <Start of raw data processing
+       xf2 F2: SI = 4K BC_mod = 4 WDW = 4 SSB = 2 FT_mod = 6 PKNL = 1 PHC0 = 90 PHC1 = 0 F1: SI = 512
+       data hash MD5: 4K * 512
+       92 2C 63 3F 25 B8 CC 93 03 6F ED 84 26 C3 37 C4>)
+(   4,<2026-03-24 16:44:00.606 +0100>,<nmrsu>,<av600.intranet.nmr>,<proc2d>,<TopSpin 3.8.0>,
+      <Start of raw data processing
+       xf2 F2: SI = 4K BC_mod = 4 WDW = 4 SSB = 2 FT_mod = 6 PKNL = 1 PHC0 = 90 PHC1 = 0 F1: SI = 16
+       data hash MD5: 4K * 16
+       CE 21 27 59 70 01 04 88 05 C7 63 F0 ED 72 F8 57>)
+(   5,<2026-03-24 16:44:14.574 +0100>,<nmrsu>,<av600.intranet.nmr>,<proc2d>,<TopSpin 3.8.0>,
+      <pk2 fgphup F2: PHC0 = -180 PHC1 = 0
+       data hash MD5: 4K * 16
+       13 48 AA 94 7C 04 2E 91 3F 58 FB FE 78 4C EA 3C>)
+(   6,<2026-03-24 16:45:31.380 +0100>,<nmrsu>,<av600.intranet.nmr>,<proc2d>,<TopSpin 3.8.0>,
+      <Start of raw data processing
+       xf2 F2: SI = 4K BC_mod = 6 BCFW = 1 WDW = 4 SSB = 2 FT_mod = 6 PKNL = 1 PHC0 = -90 PHC1 = 0 F1: SI = 16
+       data hash MD5: 4K * 16
+       AC C7 8A 6B B4 5C C6 AB 9C FD A2 A3 23 9B DD 4F>)
+##END=
+
+$$ hash MD5
+$$ 82 66 85 A8 FB 3C 60 66 53 56 B3 33 97 B6 A3 09

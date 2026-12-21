@@ -134,13 +134,13 @@ def estimate_snr(CO):
     else:
         if CO.options['basl']:
             trace.abs_v2()
-        signalregion = kz.fit.get_region(trace.ppm, trace.r, fig_title='Signal region for SNR estimation')
+        signalregion = kz.gui.get_region(trace.ppm, trace.r, fig_title='Signal region for SNR estimation')
         signal = t1t2ne_utils.extract_regions_from_trace(trace.ppm, trace.r, signalregion)
 
         ntr = int(input('Enter the number of transients used to acquire the HSQC (default 128): ').strip() or 128)
         ns = S.ngdic['acqus']['NS']
         x = t1t2ne_utils.extract_regions_from_trace(trace.ppm, trace.ppm, signalregion)
-    noiseregion = kz.fit.get_region(trace.ppm, trace.r, fig_title='Noise region for SNR estimation')        
+    noiseregion = kz.gui.get_region(trace.ppm, trace.r, fig_title='Noise region for SNR estimation')        
     noise = t1t2ne_utils.extract_regions_from_trace(trace.ppm, trace.r, noiseregion)    
     noisestd = kz.anal.noise_std(noise)
     CO.add_ref('klassez')    

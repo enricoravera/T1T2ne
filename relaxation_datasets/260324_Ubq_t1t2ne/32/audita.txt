@@ -1,0 +1,22 @@
+##TITLE= Audit trail, TopSpin 3.8.0
+##JCAMPDX= 5.01
+##ORIGIN= Bruker BioSpin GmbH
+##OWNER= nmrsu
+$$ /opt/DATASETS/data/nmrsu/nmr/260324_Ubq_t1t2ne/32/audita.txt
+##AUDIT TRAIL=  $$ (NUMBER, WHEN, WHO, WHERE, PROCESS, VERSION, WHAT)
+(   1,<2026-03-25 11:13:56.947 +0100>,<nmrsu>,<av600.intranet.nmr>,<go4>,<TopSpin 3.8.0>,
+      <acquisition in progress>)
+(   2,<2026-03-25 11:14:35.955 +0100>,<nmrsu>,<av600.intranet.nmr>,<go4>,<TopSpin 3.8.0>,
+      <created by zg on data set with UUID '558b8208-2833-11f1-b38e-a0369f70191c'
+       started at 2026-03-25 11:13:56.947 +0100,
+       POWCHK enabled, PULCHK disabled,
+       completed at 2026-03-25 11:14:35.953 +0100
+
+       configuration hash MD5:
+       17 5F 78 B3 C1 CB 17 69 4D CE 8D 3E 04 5D D9 81
+       data hash MD5: 2K
+       9B A2 67 08 21 64 E4 2E 9B 9B 73 53 F5 68 FE 51>)
+##END=
+
+$$ hash MD5
+$$ CF 44 03 84 81 D4 EB D4 C8 29 F9 04 33 06 D6 F2

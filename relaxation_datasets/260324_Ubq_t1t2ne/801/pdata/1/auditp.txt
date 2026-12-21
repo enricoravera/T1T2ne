@@ -1,0 +1,29 @@
+##TITLE= Audit trail, TopSpin 3.8.0
+##JCAMPDX= 5.01
+##ORIGIN= Bruker BioSpin GmbH
+##OWNER= nmrsu
+$$ /opt/DATASETS/data/nmrsu/nmr/260324_Ubq_t1t2ne/801/pdata/1/auditp.txt
+##AUDIT TRAIL=  $$ (NUMBER, WHEN, WHO, WHERE, PROCESS, VERSION, WHAT)
+(   1,<2026-03-25 11:57:45.925 +0100>,<nmrsu>,<av600.intranet.nmr>,<proc1d>,<TopSpin 3.8.0>,
+      <Start of raw data processing
+       fp BC_mod = 6 BCFW = 1 FT_mod = 6 PKNL = 1 PHC0 = -90 PHC1 = 0 SI = 4K 
+       data hash MD5: 4K
+       0A 1B 74 7C E0 4F EC B1 18 E5 D0 5D B2 B5 0C 5A>)
+(   2,<2026-03-25 11:57:49.065 +0100>,<nmrsu>,<av600.intranet.nmr>,<proc1d>,<TopSpin 3.8.0>,
+      <Start of raw data processing
+       efp BC_mod = 6 BCFW = 1 LB = 0.3 FT_mod = 6 PKNL = 1 PHC0 = -90 PHC1 = 0 SI = 4K 
+       data hash MD5: 4K
+       39 06 3A D1 30 49 BC BC 18 52 7D 83 F6 AC AF A6>)
+(   3,<2026-03-25 11:57:52.941 +0100>,<nmrsu>,<av600.intranet.nmr>,<proc1d>,<TopSpin 3.8.0>,
+      <apk0 
+       data hash MD5: 4K
+       4F 51 33 34 9A 04 A3 93 46 2C 6D 43 CF C0 DE 8F>)
+(   4,<2026-03-25 11:58:48.785 +0100>,<nmrsu>,<av600.intranet.nmr>,<proc1d>,<TopSpin 3.8.0>,
+      <Start of raw data processing
+       efp BC_mod = 6 BCFW = 1 LB = 9 FT_mod = 6 PKNL = 1 PHC0 = -97.96001 PHC1 = 0 SI = 4K 
+       data hash MD5: 4K
+       A6 BD E2 F9 FC 7F 7B 0B 31 16 BB 22 C5 B2 32 0E>)
+##END=
+
+$$ hash MD5
+$$ 7F C1 6A 2B E8 6B BB DA FE 45 3B E1 6F 6A 62 3F

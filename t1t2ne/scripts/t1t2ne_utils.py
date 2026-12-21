@@ -446,7 +446,7 @@ class Conf_Optns:
         If not, raise a ValueError with an appropriate message. I
         If the molecular weight is provided, calculate the tau_slow and store it in the first entry of ``tau`` attribute of the ``CO`` object. 
         Also, add the reference for the IDP model to the list of references to be cited. 
-        If the --S2 option is provided, in the TRACT modules use this value for the order parameter S2 instead of the default values of 0.15. In the other modules 2 values should be provided with the --idp flag. They are then stored in the ``S2`` attribute of the ``CO`` object. 
+        If the --S2 option is provided, In the TRACT modules the provided value is used for the order parameter of the slow motion, instead of the default of 0.15. In the other modules, 2 values should be provided with the --idp flag, in the nested convention (the weights of the slow, intermediate and fast motions are S2_slow, (1-S2_slow)*S2_int and (1-S2_slow)*(1-S2_int)); defaults are 0.15 and 0.39. They are then stored in the ``S2`` attribute of the ``CO`` object. 
         If the --corr_window_idp option is provided, calculate the correlation time of the intermediate motion using the formula MWi = corr_window_idp * 0.110 and computes the intermediate tau from it. Otherwise the tau defaults to 1.6 ns.
 
         Parameters
@@ -464,7 +464,7 @@ class Conf_Optns:
             if not hasattr(parser, 'MW') and not hasattr(parser, 'tau') or (parser.MW is None and parser.tau is None):
                 raise ValueError('Molecular weight or tau of the protein not provided. Please provide it using the --MW or --tau argument.')
             else:
-                self.S2 = [0.15, 0.3]
+                self.S2 = [0.15, 0.39]
                 if parser.S2:
                     self.S2[0] = float(parser.S2[0])
                     if len(parser.S2) > 1:
@@ -743,75 +743,184 @@ class Conf_Optns:
                 return
         return
     
+    # def get_experiment(self, parser, config_p=None):
+    #     """
+    #     Configures the experiment folders for the default experiments.
+        
+    #     Parameters
+    #     ----------
+    #     config_p : configparser.ConfigParser, optional
+    #         The config object containing the parameters. If None, the function will ask the user to provide the experiment parameters. Default is None.
+            
+    #     Returns
+    #     -------
+    #     None
+    #         The function updates the ``basedir``, ``tract``, and ``hsqc`` attributes of the ``CO`` object with the experiment parameters, either from the config file or from the user input.
+    #     """
+
+    #     if config_p is not None:
+    #         if 'EXPERIMENT' in config_p.keys():
+    #             self.basedir = config_p['EXPERIMENT']['basedir']
+    #             self.tract = config_p['EXPERIMENT']['expno']
+    #             self.hsqc = config_p['EXPERIMENT']['hsqcexpno']
+    #             print(f'Experiment parameters loaded from config file: basedir={self.basedir}, tract={self.tract}, hsqc={self.hsqc}')
+    #         else:
+    #             print('No EXPERIMENT section found in config file. Defaulting to the examples folder.')
+    #             example_resource = files('t1t2ne') / 'examples'
+    #             with as_file(example_resource) as example_path:
+    #                 self.basedir = example_path
+    #             self.tract = '11'
+    #             self.hsqc = '4'
+    #     else:
+    #         if hasattr(self, 'MW') and self.MW is not None:
+    #             self.basedir = None
+    #             self.tract = None
+    #             self.hsqc = None
+    #         elif hasattr(self, 'tau') and self.tau is not None:
+    #             self.basedir = None
+    #             self.tract = None
+    #             self.hsqc = None
+    #         else:
+    #             if self.module not in ['interactive', 'ns']:
+    #                 ReadDefault = input('No config file provided. Do you want to read the default experiments from the package? (y/n): ')
+    #                 if ReadDefault.lower() == 'y':
+    #                     example_resource = files('t1t2ne') / 'examples'
+    #                     with as_file(example_resource) as example_path:
+    #                         self.basedir = example_path
+    #                     self.tract = '11'
+    #                     self.hsqc = '4'
+    #                 else:
+    #                     self.basedir = input('Please provide the base directory of the experiment: ')
+    #                     self.tract = input('Please provide the experiment number of the TRACT experiment: ')
+    #                     self.hsqc = input('Please provide the experiment number of the reference HSQC spectrum: ')
+    #     if self.module == 'interactive':
+    #         self.basedir = None
+    #         self.tract = None
+    #         self.hsqc = None
+    #     if hasattr(parser, 'basedir') and parser.basedir is not None:
+    #         self.basedir = parser.basedir
+    #         if self.module == 'tract':
+    #             if hasattr(parser, 'tract') and parser.tract is not None:
+    #                 self.tract = int(parser.tract)
+    #             else:
+    #                 raise ValueError('The --tract option must be provided when the --basedir option is used to specify the base directory of the experiment. Please provide it and run the script again.')    
+    #         if self.module == 'ns':
+    #             if hasattr(parser, 'hsqc') and parser.hsqc is not None:
+    #                 self.hsqc = int(parser.hsqc)
+    #             elif hasattr(parser, 'tract') and parser.tract is not None:
+    #                 self.tract = int(parser.tract)
+    #             else:   
+    #                 raise ValueError('The --hsqc option or the --tract option must be provided when the --basedir option is used to specify the base directory of the experiment. Please provide it and run the script again.')
+    #     if hasattr(parser, 'tract') and parser.tract is not None:
+    #         self.tract = int(parser.tract)
+    #     if hasattr(parser, 'hsqc') and parser.hsqc is not None:
+    #         self.hsqc = int(parser.hsqc)
     def get_experiment(self, parser, config_p=None):
         """
-        Configures the experiment folders for the default experiments.
-        
-        Parameters
-        ----------
-        config_p : configparser.ConfigParser, optional
-            The config object containing the parameters. If None, the function will ask the user to provide the experiment parameters. Default is None.
-            
-        Returns
-        -------
-        None
-            The function updates the ``basedir``, ``tract``, and ``hsqc`` attributes of the ``CO`` object with the experiment parameters, either from the config file or from the user input.
+        Configures and validates experiment parameters (basedir, tract, hsqc).
+        - Falls back to package defaults (or prompts) ONLY if ALL expected parameters 
+        for the active module are completely missing.
+        - Raises ValueError if parameters are partially provided or malformed.
         """
+        self.basedir = None
+        self.tract = None
+        self.hsqc = None
 
+        # 1. Early exit for modes that never use experiment folders
+        if (
+            self.module == 'interactive'
+            or getattr(self, 'MW', None) is not None
+            or getattr(self, 'tau', None) is not None
+        ):
+            return
+
+        # 2. Load from Config File (if provided)
         if config_p is not None:
-            if 'EXPERIMENT' in config_p.keys():
-                self.basedir = config_p['EXPERIMENT']['basedir']
-                self.tract = config_p['EXPERIMENT']['expno']
-                self.hsqc = config_p['EXPERIMENT']['hsqcexpno']
-                print(f'Experiment parameters loaded from config file: basedir={self.basedir}, tract={self.tract}, hsqc={self.hsqc}')
+            if 'EXPERIMENT' in config_p:
+                exp_cfg = config_p['EXPERIMENT']
+                if exp_cfg.get('basedir'):
+                    self.basedir = exp_cfg['basedir']
+                if exp_cfg.get('expno'):
+                    self.tract = int(exp_cfg['expno'])
+                if exp_cfg.get('hsqcexpno'):
+                    self.hsqc = int(exp_cfg['hsqcexpno'])
             else:
-                print('No EXPERIMENT section found in config file. Defaulting to the examples folder.')
-                example_resource = files('t1t2ne') / 'examples'
-                with as_file(example_resource) as example_path:
-                    self.basedir = example_path
-                self.tract = '11'
-                self.hsqc = '4'
-        else:
-            if hasattr(self, 'MW') and self.MW is not None:
-                self.basedir = None
-                self.tract = None
-                self.hsqc = None
-            elif hasattr(self, 'tau') and self.tau is not None:
-                self.basedir = None
-                self.tract = None
-                self.hsqc = None
-            else:
-                if self.module not in ['interactive', 'ns']:
-                    ReadDefault = input('No config file provided. Do you want to read the default experiments from the package? (y/n): ')
-                    if ReadDefault.lower() == 'y':
-                        example_resource = files('t1t2ne') / 'examples'
-                        with as_file(example_resource) as example_path:
-                            self.basedir = example_path
-                        self.tract = '11'
-                        self.hsqc = '4'
-                    else:
-                        self.basedir = input('Please provide the base directory of the experiment: ')
-                        self.tract = input('Please provide the experiment number of the TRACT experiment: ')
-                        self.hsqc = input('Please provide the experiment number of the reference HSQC spectrum: ')
-        if self.module == 'interactive':
-            self.basedir = None
-            self.tract = None
-            self.hsqc = None
-        if hasattr(parser, 'basedir') and parser.basedir is not None:
+                print("Warning: No [EXPERIMENT] section found in config file.")
+
+        # 3. Override with CLI Arguments (if provided)
+        if getattr(parser, 'basedir', None) is not None:
             self.basedir = parser.basedir
-            if self.module == 'tract':
-                if hasattr(parser, 'tract') and parser.tract is not None:
-                    self.tract = int(parser.tract)
-                else:
-                    raise ValueError('The --tract option must be provided when the --basedir option is used to specify the base directory of the experiment. Please provide it and run the script again.')    
-            if self.module == 'ns':
-                if hasattr(parser, 'hsqc') and parser.hsqc is not None:
-                    self.hsqc = int(parser.hsqc)
-                elif hasattr(parser, 'tract') and parser.tract is not None:
-                    self.tract = int(parser.tract)
-                else:   
-                    raise ValueError('The --hsqc option or the --tract option must be provided when the --basedir option is used to specify the base directory of the experiment. Please provide it and run the script again.')
-        if hasattr(parser, 'tract') and parser.tract is not None:
+        if getattr(parser, 'tract', None) is not None:
             self.tract = int(parser.tract)
-        if hasattr(parser, 'hsqc') and parser.hsqc is not None:
+        if getattr(parser, 'hsqc', None) is not None:
             self.hsqc = int(parser.hsqc)
+
+        # 4. Check if ALL expected parameters for this module are missing
+        if self._all_module_params_missing():
+            self._apply_default_or_prompt()
+
+        # 5. Strict Validation (catches partial inputs from CLI, config, or prompts)
+        self._validate_experiment_params()
+
+
+    def _all_module_params_missing(self) -> bool:
+        """Returns True only if zero expected parameters were provided for the active module."""
+        # Both 'tract' and 'ns' expect values from the (basedir, tract, hsqc) set;
+        # if ANY of them is provided, we do NOT fall back to defaults.
+        return self.basedir is None and self.tract is None and self.hsqc is None
+
+
+    def _validate_experiment_params(self):
+        """Raises ValueError if the active module is missing any required parameter."""
+        if not self.basedir:
+            raise ValueError(
+                f"Incomplete parameters for module '{self.module}': 'basedir' is missing."
+            )
+
+        if self.module == 'ns':
+            if self.tract is None and self.hsqc is None:
+                raise ValueError(
+                    "Incomplete parameters for module 'ns': at least '--tract' or '--hsqc' is required alongside 'basedir'."
+                )
+        else:
+            # Applies to 'tract' and all other experiment modules
+            missing = [
+                name for name, val in (('basedir', self.basedir), ('tract', self.tract), ('hsqc', self.hsqc))
+                if val is None
+            ]
+            if missing:
+                raise ValueError(
+                    f"Incomplete parameters for module '{self.module}': missing {', '.join(missing)}."
+                )
+
+
+    def _apply_default_or_prompt(self):
+        """Handles total fallback when no parameters were supplied via config or CLI."""
+        if self.module == 'ns':
+            print("No parameters provided for 'ns'. Defaulting to package examples.")
+            self._load_package_defaults()
+            return
+
+        use_default = input(
+            'No experiment parameters provided. Load default experiments from the package? (y/[n]): '
+        ).strip().lower()
+
+        if use_default == 'y':
+            self._load_package_defaults()
+        else:
+            self.basedir = input('Please provide the base directory of the experiment: ').strip() or None
+            tract_in = input('Please provide the experiment number of the TRACT experiment: ').strip()
+            hsqc_in = input('Please provide the experiment number of the reference HSQC spectrum: ').strip()
+            self.tract = int(tract_in) if tract_in else None
+            self.hsqc = int(hsqc_in) if hsqc_in else None
+
+
+    def _load_package_defaults(self):
+        """Sets basedir, tract, and hsqc to the built-in package example dataset."""
+        example_resource = files('t1t2ne') / 'examples'
+        with as_file(example_resource) as example_path:
+            self.basedir = example_path
+        self.tract = 11
+        self.hsqc = 4
+
+

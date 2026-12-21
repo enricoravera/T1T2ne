@@ -157,8 +157,8 @@ def curie(B, r, S=0.5, nuc='1H', T=298, tau_r=1e-9, tau_M=np.inf, chi=None, sigm
         sigma_tot += (-1/(4*np.pi)) * (1/r**3) * chi @ (3 * np.outer(r_vec, r_vec)/r**2 - np.eye(3)) # equation 6 and 8 in Suturina et al. 2018
         bigLambdasquared = (sigma_tot[0,1] - sigma_tot[1,0])**2 + (sigma_tot[0,2] - sigma_tot[2,0])**2 + (sigma_tot[1,2] - sigma_tot[2,1])**2 # equation 18 in Suturina et al. 2018
         bigDeltasquared = sigma_tot[0,0]**2 + sigma_tot[1,1]**2 + sigma_tot[2,2]**2 - sigma_tot[0,0]*sigma_tot[1,1] - sigma_tot[0,0]*sigma_tot[2,2] - sigma_tot[1,1]*sigma_tot[2,2] + (3/4) * ((sigma_tot[0,1] + sigma_tot[1,0])**2 + (sigma_tot[0,2] + sigma_tot[2,0])**2 + (sigma_tot[1,2] + sigma_tot[2,1])**2) # equation 19 in Suturina et al. 2018
-        R1_curie = (5./12.) * (omegai**2) * bigLambdasquared * J_3omegai_tau + (1./3.) * (omegai**2) * bigDeltasquared * J_omegai_tau
-        R2_curie = (5./24.) * (omegai**2) * bigLambdasquared * J_3omegai_tau + (1./18.) * (omegai**2) * bigDeltasquared * (4 * J_0_tau + 3 * J_omegai_tau)
+        R1_curie = (5./4.) * (omegai**2) * bigLambdasquared * J_3omegai_tau + (1./3.) * (omegai**2) * bigDeltasquared * J_omegai_tau
+        R2_curie = (5./8.) * (omegai**2) * bigLambdasquared * J_3omegai_tau + (1./18.) * (omegai**2) * bigDeltasquared * (4 * J_0_tau + 3 * J_omegai_tau)
         return R1_curie, R2_curie
 
 def SBM(r, B, taue=1e-9, taur=1e-9, tau_M=np.inf, S=0.5, tauv=None, deltat=None, AMe=None, I=None, g=None, nuc='1H'):
@@ -273,8 +273,8 @@ def transient_zfs(deltat, B, tauv, S):
     
     k = ((deltatf**2)/10.)*(4.*S*(S+1.)-3.)
     
-    R1e = k * (J_omegas_v + 2* J_2omegas_v)    
-    R2e = 0.5 * k * (3 * J_0_v + 5 * J_omegas_v + J_2omegas_v)
+    R1e = k * (J_omegas_v + 4 * J_2omegas_v)    
+    R2e = 0.5 * k * (3 * J_0_v + 5 * J_omegas_v + 2 * J_2omegas_v)
 
     return R1e, R2e
 
@@ -437,12 +437,12 @@ def OuterSphere(B, c=1, d=3.6e-10, D_target = 1e-10, D_cosolute = 2.6e-10, f=0.5
         transverse relaxation rate in s^-1
     """
     
-    h = constants.h
+    hbar = constants.hbar
     N_A = constants.N_A
     mu_0 = constants.mu_0
     gamma_nuc = kz.sim.gamma[nuc]*(2*np.pi)*1e6 # in rad/s/T
     gamma_e = -1 * constants.physical_constants['electron gyromag. ratio'][0]
-    k_outer = (16./81.) * np.pi * (mu_0/(4*np.pi))**2 * (h**2) * (gamma_nuc**2) * (gamma_e**2 / (4*np.pi**2)) * S*(S+1.) * N_A * c * f / (d * (D_target + D_cosolute))
+    k_outer = (16./81.) * np.pi * (mu_0/(4*np.pi))**2 * (hbar**2) * (gamma_nuc**2) * (gamma_e**2 / (4*np.pi**2)) * S*(S+1.) * N_A * c * f / (d * (D_target + D_cosolute))
     
     omegai = gamma_nuc * B
     omegas = gamma_e * B

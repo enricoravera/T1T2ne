@@ -19,7 +19,7 @@ class SetupTractCmd(BaseCommand):
     'The IDP mode requires input of the molecular weight of the protein to estimate the correlation time of the slow motion.',
     'Optionally, the length of the correlation window can be provided as an estimate for the intermediate correlation time.',
     'If not provided, it assumes a correlation time of 1.6 ns for the intermediate motion.'
-    'Two S2 values are expected in the IDP mode. If not provided, they are assumed to be 0.15 for the slow motion and 0.35 for the intermediate motion.'
+    'Two S2 values are expected in the IDP mode, in the nested convention: the weights of the slow, intermediate and fast motions are S2_slow, (1-S2_slow)*S2_int and (1-S2_slow)*(1-S2_int). If not provided, they are assumed to be 0.15 for the slow motion and 0.39 for the intermediate motion.'
     ,])
     
     @staticmethod

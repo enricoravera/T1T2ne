@@ -107,8 +107,8 @@ def solventpre(CO):
         else:
             amidelinewidth = 10  # Default value
     T1 = CO.T1 if hasattr(CO, 'T1') and CO.T1 is not None else 1
-    R1 = Gamma1 + T1
-    R2 = Gamma2 + amidelinewidth/np.pi
+    R1 = Gamma1 + 1./T1
+    R2 = Gamma2 + amidelinewidth*np.pi
     print(textcolor(f"\nEstimated R1 at the closest approach distance: {R1:.2f} s^-1", "blue"))
     print(textcolor(f"Estimated R2 at the closest approach distance: {R2:.2f} s^-1", "blue"))
     

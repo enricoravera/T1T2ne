@@ -1,0 +1,11 @@
+##TITLE= Parameter file, TopSpin 3.8.0
+##JCAMPDX= 5.0
+##DATATYPE= Parameter Values
+##NPOINTS= 1	$$ modification sequence number
+##ORIGIN= Bruker BioSpin GmbH
+##OWNER= nmrsu
+$$ 2026-03-25 12:01:01.321 +0100  nmrsu@av600.intranet.nmr
+$$ /opt/DATASETS/data/nmrsu/nmr/260324_Ubq_t1t2ne/801/pdata/1/assocs
+$$ process /opt/topspin3.8.0/prog/mod/dataserver
+##$MULTDISP= </opt/DATASETS/data/nmrsu/nmr/260324_Ubq_t1t2ne/901/pdata/1>
+##END=

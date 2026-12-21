@@ -1,0 +1,45 @@
+##TITLE= Audit trail, TopSpin 3.8.0
+##JCAMPDX= 5.01
+##ORIGIN= Bruker BioSpin GmbH
+##OWNER= nmrsu
+$$ /opt/DATASETS/data/nmrsu/nmr/260324_Ubq_t1t2ne/5/audita.txt
+##AUDIT TRAIL=  $$ (NUMBER, WHEN, WHO, WHERE, PROCESS, VERSION, WHAT)
+(   1,<2026-03-24 16:10:22.293 +0100>,<nmrsu>,<av600.intranet.nmr>,<go4>,<TopSpin 3.8.0>,
+      <acquisition in progress>)
+(   2,<2026-03-24 16:10:28.777 +0100>,<nmrsu>,<av600.intranet.nmr>,<go4>,<TopSpin 3.8.0>,
+      <
+       started at 2026-03-24 16:10:22.294 +0100,
+       POWCHK enabled, PULCHK disabled,
+       terminated by command 'stop'
+       configuration hash MD5:
+       17 5F 78 B3 C1 CB 17 69 4D CE 8D 3E 04 5D D9 81>)
+(   3,<2026-03-24 16:10:49.245 +0100>,<nmrsu>,<av600.intranet.nmr>,<go4>,<TopSpin 3.8.0>,
+      <acquisition in progress>)
+(   4,<2026-03-24 16:12:48.161 +0100>,<nmrsu>,<av600.intranet.nmr>,<go4>,<TopSpin 3.8.0>,
+      <created by zg on data set with UUID 'a418b5d0-2793-11f1-b662-a0369f70191c'
+       started at 2026-03-24 16:10:49.245 +0100,
+       POWCHK enabled, PULCHK disabled,
+       completed at 2026-03-24 16:12:48.160 +0100
+
+       configuration hash MD5:
+       17 5F 78 B3 C1 CB 17 69 4D CE 8D 3E 04 5D D9 81
+       data hash MD5: 2K * 8
+       4C 42 70 6F AD 87 64 F6 96 1E 17 4B 31 FC B5 4F>)
+(   5,<2026-03-24 16:13:19.382 +0100>,<nmrsu>,<av600.intranet.nmr>,<go4>,<TopSpin 3.8.0>,
+      <raw data deleted by zg>)
+(   6,<2026-03-24 16:13:19.382 +0100>,<nmrsu>,<av600.intranet.nmr>,<go4>,<TopSpin 3.8.0>,
+      <acquisition in progress>)
+(   7,<2026-03-24 16:16:52.895 +0100>,<nmrsu>,<av600.intranet.nmr>,<go4>,<TopSpin 3.8.0>,
+      <created by zg on data set with UUID 'fd94d030-2793-11f1-9028-a0369f70191c'
+       started at 2026-03-24 16:13:19.382 +0100,
+       POWCHK enabled, PULCHK disabled,
+       completed at 2026-03-24 16:16:52.894 +0100
+
+       configuration hash MD5:
+       17 5F 78 B3 C1 CB 17 69 4D CE 8D 3E 04 5D D9 81
+       data hash MD5: 2K * 16
+       83 6C 04 7F 28 CA 21 0E 0C 3B E6 E3 93 CB 57 B5>)
+##END=
+
+$$ hash MD5
+$$ 13 40 01 81 DA 7A 9E 63 D9 09 8E 54 2B B7 3C A5
