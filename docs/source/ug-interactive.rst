@@ -41,6 +41,7 @@ With the obtained T\ :sub:`1`\  value, also the suggested interscan delay for th
 
 The same process is then repeated for the T\ :sub:`2`\  experiment, using the sequence `hsqct2etf3gptcwg1d.rav` and setting the ``l29`` and ``l31`` to the suggested initial values.
 The only difference in this procedure is that the software will **NEVER** suggest to acquire a T\ :sub:`2`\  experiment with total CPMG time with a duty cycle larger than 250 ms with the Bruker library settings, to avoid damage to probe, or sample, or spectrometer hardware. 
+See below the screen output of the interactive procedure for the ubiquitin and synuclein examples.
 
 The software accepts several command line options to customize the procedure:
 
@@ -75,6 +76,161 @@ The software accepts several command line options to customize the procedure:
     -   ``--r``: the length of the 1H-15N bond in Angstroms. Default is 1.02 A.
     -   ``--Deltasigma``: the chemical shift anisotropy of the 15N nucleus in ppm. Default is -160 ppm.
     -   ``--nucs``: the nuclei to use for the calculation of the relaxation rates. Default is 1H and 15N.
+
+.. code-block:: text
+
+    Please enter the base directory for the experiment (default is current directory): relaxation_datasets/260324_Ubq_t1t2ne
+
+    Starting the interactive setup of the T1 experiment...
+    Acquire the reference spectrum first with d31 = 20u and d29 = 1.166 s.
+    Please enter the reference spectrum number (default is 10): 20
+    Line broadening applied: 9.4 Hz
+    p0: 0.000, p1: 0.000, pv: 4.700
+
+    Integrals saved in refspec.igrl.
+    To achieve a reduction of the signal intensity of about 28%, try setting d31 to 647.55m
+    Please enter the experiment number for the T1 experiment once it is done (default is 21): 
+    p0: 0.000, p1: 0.000, pv: 4.700
+
+    Iteration 0: Estimated R1 from the reference (20.00 u) and T1 spectra (0.585 s) with a ratio of 0.30: 2.04 s^-1
+    Convergence achieved for T1 estimation. Estimated $R1_{ave}$ is 2.04 s.
+    Set the recovery delay for the hetnOe experiment in the range 1.959 - 2.939.
+
+
+    vdlist for T1 experiment:
+    -------------------------
+    20.00u
+    161.14m
+    322.25m
+    483.37m
+    644.49m
+    805.61m
+    966.72m
+    1.12784
+
+    Starting the interactive setup of the T2 experiment...
+    Enter the d21 value in microseconds (default 450): 
+    Enter the p30 value in microseconds (default 160): 
+    With the chosen d21 and p30 values, the maximum CPMG block allowed by the duty cycle is 0.25 s.
+    Acquire the reference spectrum first with l31 = 0 and l29=9.
+    Please enter the reference spectrum number (default is 20): 30
+    Line broadening applied: 9.4 Hz
+    p0: 0.000, p1: 0.000, pv: 4.700
+
+    Integrals saved in refspec.igrl.
+    To achieve a reduction of the signal intensity of about 84%, try setting l31 to 9
+    Please enter the experiment number for the T2 experiment once it is done (default is 31): 
+    p0: 0.000, p1: 0.000, pv: 4.700
+
+    Iteration 0: Estimated R2 from the reference (0.00 us) and T2 (152.64 ms), with ratio of 0.382: 6.31 s^-1
+    To achieve a reduction of the signal intensity of about 84%, try setting l31 to 11
+    Please enter the experiment number for the T2 experiment once it is done (default is 32): 
+    p0: 0.000, p1: 0.000, pv: 4.700
+
+    Iteration 1: Estimated R2 from the reference (0.00 us) and T2 (322.24 ms), with ratio of 0.161: 5.67 s^-1
+    To achieve a reduction of the signal intensity of about 84%, try setting l31 to 13
+    Please enter the experiment number for the T2 experiment once it is done (default is 33): 
+    p0: 0.000, p1: 0.000, pv: 4.700
+
+    Iteration 2: Estimated R2 from the reference (0.00 us) and T2 (288.32 ms), with ratio of 0.132: 7.02 s^-1
+    To achieve a reduction of the signal intensity of about 84%, try setting l31 to 10
+    Please enter the experiment number for the T2 experiment once it is done (default is 34): 
+    p0: 0.000, p1: 0.000, pv: 4.700
+
+    Iteration 3: Estimated R2 from the reference (0.00 us) and T2 (203.52 ms), with ratio of 0.221: 7.42 s^-1
+    Convergence achieved for T2 estimation. Estimated $R2_{ave}$ is 7.42 s.
+
+
+    The longest CPMG block for T2 for a residual signal of 30% should be 0.16 s, with 9 loops.
+    Check if this is too long for your equipment before running the experiment
+
+    vclist for T2 experiment:
+    -------------------------
+    0
+    1
+    2
+    3
+    5
+    6
+    7
+    9
+
+
+
+.. code-block:: text
+
+    Please enter the base directory for the experiment (default is current directory): relaxation_datasets/260324_Synu_t1t2ne
+
+    Starting the interactive setup of the T1 experiment...
+    Acquire the reference spectrum first with d31 = 20u and d29 = 2.120 s.
+    Please enter the reference spectrum number (default is 10): 6
+    Line broadening applied: 9.4 Hz
+    p0: 0.000, p1: 0.000, pv: 4.700
+
+    Integrals saved in refspec.igrl.
+    To achieve a reduction of the signal intensity of about 28%, try setting d31 to 1.17695
+    Please enter the experiment number for the T1 experiment once it is done (default is 7): 
+    p0: 0.000, p1: 0.000, pv: 4.700
+
+    Iteration 0: Estimated R1 from the reference (20.00 u) and T1 spectra (1.420 s) with a ratio of 0.11: 1.53 s^-1
+    To achieve a reduction of the signal intensity of about 28%, try setting d31 to 837.86m
+    Please enter the experiment number for the T1 experiment once it is done (default is 8): 
+    p0: 0.000, p1: 0.000, pv: 4.700
+
+    Iteration 1: Estimated R1 from the reference (20.00 u) and T1 spectra (0.848 s) with a ratio of 0.27: 1.55 s^-1
+    Convergence achieved for T1 estimation. Estimated $R1_{ave}$ is 1.55 s.
+    Set the recovery delay for the hetnOe experiment in the range 2.577 - 3.866.
+
+
+    vdlist for T1 experiment:
+    -------------------------
+    20.00u
+    211.95m
+    423.89m
+    635.82m
+    847.75m
+    1.05969
+    1.27162
+    1.48355
+
+    Starting the interactive setup of the T2 experiment...
+    Using ".idp" sequence, which is optimized for long T2 times. d21 = 750u
+    Enter the d21 value in microseconds (default 750): 450
+    Enter the p30 value in microseconds (default 160): 
+    With the chosen d21 and p30 values, the maximum CPMG block allowed by the duty cycle is 0.25 s.
+    Alert: the longest CPMG block for a residual signal of 30% is 0.39 s, which is likely too long for any equipment.
+    Setting the maximum CPMG block to 0.246 s
+    With this maximum CPMG block, the expected residual signal is 53%.
+    Acquire the reference spectrum first with l31 = 0 and l29=14.
+    Please enter the reference spectrum number (default is 20): 10
+    Line broadening applied: 9.4 Hz
+    p0: 0.000, p1: 0.000, pv: 4.700
+
+    Integrals saved in refspec.igrl.
+    To achieve a reduction of the signal intensity of about 53%, try setting l31 to 14
+    Please enter the experiment number for the T2 experiment once it is done (default is 11): 
+    p0: 0.000, p1: 0.000, pv: 4.700
+
+    Iteration 0: Estimated R2 from the reference (0.00 us) and T2 (152.64 ms), with ratio of 0.569: 3.69 s^-1
+    Convergence achieved for T2 estimation. Estimated $R2_{ave}$ is 3.69 s.
+
+
+    The longest CPMG block for T2 for a residual signal of 53% should be 0.17 s, with 10 loops.
+    Check if this is too long for your equipment before running the experiment
+
+    vclist for T2 experiment:
+    -------------------------
+    0
+    1
+    2
+    4
+    5
+    7
+    8
+    10
+
+
+
 
 .. _Bolognesi et al.: https://doi.org/10.1016/j.pnmrs.2025.101577
 .. _Rezaei-Ghaleh et al.: https://doi.org/10.1002/anie.201808172
