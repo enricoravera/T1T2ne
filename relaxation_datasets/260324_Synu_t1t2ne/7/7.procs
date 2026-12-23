@@ -1,0 +1,24 @@
+basl_c: null
+cal: 0
+fcor: 0.5
+p0: 100.0
+p1: 0.0
+pv: 4.7
+tdeff: 0
+wf:
+  gb:
+  - 0.1
+  gb_gm:
+  - 0.1
+  gc:
+  - 0
+  lb:
+  - 9.390024038461558
+  lb_gm:
+  - 0
+  mode:
+  - em
+  ssb:
+  - 2
+  sw: 9615.3846
+zf: 2048

@@ -1,0 +1,1 @@
+{'wf': [{'mode': None, 'ssb': 2, 'lb': 5, 'gb': 0.1, 'lb_gm': 0, 'gb_gm': 0.1, 'gc': 0, 'sw': np.float64(2128.5653)}, {'mode': None, 'ssb': 2, 'lb': 5, 'gb': 0.1, 'lb_gm': 0, 'gb_gm': 0.1, 'gc': 0, 'sw': np.float64(9615.3846)}], 'zf': [None, None], 'fcor': [0.5, 0.5], 'tdeff': [0, 0], 'p0_1': 0, 'p1_1': 0, 'pv_1': 116.99, 'p0_2': 0, 'p1_2': 0, 'pv_2': 4.7, 'cal_1': 0, 'cal_2': 0}

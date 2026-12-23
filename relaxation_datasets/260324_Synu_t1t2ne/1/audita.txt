@@ -1,0 +1,78 @@
+##TITLE= Audit trail, TopSpin 3.8.0
+##JCAMPDX= 5.01
+##ORIGIN= Bruker BioSpin GmbH
+##OWNER= nmrsu
+$$ /opt/DATASETS/data/nmrsu/nmr/260324_Synu_t1t2ne/1/audita.txt
+##AUDIT TRAIL=  $$ (NUMBER, WHEN, WHO, WHERE, PROCESS, VERSION, WHAT)
+(   1,<2026-03-25 16:13:46.165 +0100>,<nmrsu>,<av600.intranet.nmr>,<go4>,<TopSpin 3.8.0>,
+      <acquisition in progress>)
+(   2,<2026-03-25 16:13:57.875 +0100>,<nmrsu>,<av600.intranet.nmr>,<go4>,<TopSpin 3.8.0>,
+      <created by zg on data set with UUID '37fbab6c-285d-11f1-b5f6-a0369f70191c'
+       started at 2026-03-25 16:13:46.165 +0100,
+       POWCHK enabled, PULCHK disabled,
+       completed at 2026-03-25 16:13:57.873 +0100
+
+       configuration hash MD5:
+       17 5F 78 B3 C1 CB 17 69 4D CE 8D 3E 04 5D D9 81
+       data hash MD5: 16K
+       EF A1 3B EC 6A 98 F7 7E 5E 2F F7 BF D0 77 0B CE>)
+(   3,<2026-03-25 16:14:07.773 +0100>,<nmrsu>,<av600.intranet.nmr>,<go4>,<TopSpin 3.8.0>,
+      <raw data deleted by zg>)
+(   4,<2026-03-25 16:14:07.773 +0100>,<nmrsu>,<av600.intranet.nmr>,<go4>,<TopSpin 3.8.0>,
+      <acquisition in progress>)
+(   5,<2026-03-25 16:14:16.351 +0100>,<nmrsu>,<av600.intranet.nmr>,<go4>,<TopSpin 3.8.0>,
+      <created by zg on data set with UUID '44dcc74e-285d-11f1-93c1-a0369f70191c'
+       started at 2026-03-25 16:14:07.774 +0100,
+       POWCHK enabled, PULCHK disabled,
+       completed at 2026-03-25 16:14:16.349 +0100
+
+       configuration hash MD5:
+       17 5F 78 B3 C1 CB 17 69 4D CE 8D 3E 04 5D D9 81
+       data hash MD5: 16K
+       79 1E 7B 59 99 7F DC 1C 45 19 5E B9 62 CE 9C BE>)
+(   6,<2026-03-25 16:15:12.702 +0100>,<nmrsu>,<av600.intranet.nmr>,<go4>,<TopSpin 3.8.0>,
+      <raw data deleted by zg>)
+(   7,<2026-03-25 16:15:12.702 +0100>,<nmrsu>,<av600.intranet.nmr>,<go4>,<TopSpin 3.8.0>,
+      <acquisition in progress>)
+(   8,<2026-03-25 16:15:21.384 +0100>,<nmrsu>,<av600.intranet.nmr>,<go4>,<TopSpin 3.8.0>,
+      <created by zg on data set with UUID '6b901b2a-285d-11f1-b6f1-a0369f70191c'
+       started at 2026-03-25 16:15:12.703 +0100,
+       POWCHK enabled, PULCHK disabled,
+       completed at 2026-03-25 16:15:21.382 +0100
+
+       configuration hash MD5:
+       17 5F 78 B3 C1 CB 17 69 4D CE 8D 3E 04 5D D9 81
+       data hash MD5: 16K
+       2A 74 48 68 6C F1 8E F0 FD A9 44 CB A7 E9 CF 9A>)
+(   9,<2026-03-25 16:15:27.483 +0100>,<nmrsu>,<av600.intranet.nmr>,<go4>,<TopSpin 3.8.0>,
+      <raw data deleted by zg>)
+(  10,<2026-03-25 16:15:27.483 +0100>,<nmrsu>,<av600.intranet.nmr>,<go4>,<TopSpin 3.8.0>,
+      <acquisition in progress>)
+(  11,<2026-03-25 16:15:36.157 +0100>,<nmrsu>,<av600.intranet.nmr>,<go4>,<TopSpin 3.8.0>,
+      <created by zg on data set with UUID '745f9596-285d-11f1-85f2-a0369f70191c'
+       started at 2026-03-25 16:15:27.483 +0100,
+       POWCHK enabled, PULCHK disabled,
+       completed at 2026-03-25 16:15:36.156 +0100
+
+       configuration hash MD5:
+       17 5F 78 B3 C1 CB 17 69 4D CE 8D 3E 04 5D D9 81
+       data hash MD5: 16K
+       1F 5E 41 DC 88 7E 28 49 2B BE E2 59 99 92 74 B6>)
+(  12,<2026-03-25 16:15:42.529 +0100>,<nmrsu>,<av600.intranet.nmr>,<go4>,<TopSpin 3.8.0>,
+      <raw data deleted by zg>)
+(  13,<2026-03-25 16:15:42.530 +0100>,<nmrsu>,<av600.intranet.nmr>,<go4>,<TopSpin 3.8.0>,
+      <acquisition in progress>)
+(  14,<2026-03-25 16:15:51.286 +0100>,<nmrsu>,<av600.intranet.nmr>,<go4>,<TopSpin 3.8.0>,
+      <created by zg on data set with UUID '7d57922a-285d-11f1-8d99-a0369f70191c'
+       started at 2026-03-25 16:15:42.530 +0100,
+       POWCHK enabled, PULCHK disabled,
+       completed at 2026-03-25 16:15:51.284 +0100
+
+       configuration hash MD5:
+       17 5F 78 B3 C1 CB 17 69 4D CE 8D 3E 04 5D D9 81
+       data hash MD5: 16K
+       F7 BD 8E F6 85 30 37 30 0E CD AF 5F D1 20 33 5E>)
+##END=
+
+$$ hash MD5
+$$ 24 E0 E4 E3 A4 C9 B8 7E 5E E5 43 34 9E CD 2A 80

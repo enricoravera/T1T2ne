@@ -464,7 +464,7 @@ class Conf_Optns:
             if not hasattr(parser, 'MW') and not hasattr(parser, 'tau') or (parser.MW is None and parser.tau is None):
                 raise ValueError('Molecular weight or tau of the protein not provided. Please provide it using the --MW or --tau argument.')
             else:
-                self.S2 = [0.15, 0.39]
+                self.S2 = [0.1, 0.315]
                 if parser.S2:
                     self.S2[0] = float(parser.S2[0])
                     if len(parser.S2) > 1:
@@ -828,9 +828,9 @@ class Conf_Optns:
 
         # 1. Early exit for modes that never use experiment folders
         if (
-            self.module == 'interactive'
-            or getattr(self, 'MW', None) is not None
-            or getattr(self, 'tau', None) is not None
+            self.module in ['interactive', 'makelists', 'setuptract', 'solventpre', 'shuttle']
+            #or getattr(self, 'MW', None) is not None
+            #or getattr(self, 'tau', None) is not None
         ):
             return
 
@@ -864,9 +864,8 @@ class Conf_Optns:
 
 
     def _all_module_params_missing(self) -> bool:
-        """Returns True only if zero expected parameters were provided for the active module."""
-        # Both 'tract' and 'ns' expect values from the (basedir, tract, hsqc) set;
-        # if ANY of them is provided, we do NOT fall back to defaults.
+        """Returns True only if zero parameters were provided via config or CLI."""
+        # If ANY parameter is provided, do not fall back to defaults.
         return self.basedir is None and self.tract is None and self.hsqc is None
 
 
@@ -877,13 +876,18 @@ class Conf_Optns:
                 f"Incomplete parameters for module '{self.module}': 'basedir' is missing."
             )
 
-        if self.module == 'ns':
+        if self.module == 'tract':
+            if self.tract is None:
+                raise ValueError(
+                    "Incomplete parameters for module 'tract': '--tract' (or 'expno') is required alongside 'basedir'."
+                )
+        elif self.module == 'ns':
             if self.tract is None and self.hsqc is None:
                 raise ValueError(
                     "Incomplete parameters for module 'ns': at least '--tract' or '--hsqc' is required alongside 'basedir'."
                 )
         else:
-            # Applies to 'tract' and all other experiment modules
+            # All other experiment modules require all three parameters
             missing = [
                 name for name, val in (('basedir', self.basedir), ('tract', self.tract), ('hsqc', self.hsqc))
                 if val is None

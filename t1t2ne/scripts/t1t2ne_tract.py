@@ -417,6 +417,8 @@ def tract_fit_Ra_Rb(CO):
     CO.add_ref('Fiorucci')
     CO.add_ref('klassez')
 
+    print(textcolor(f'Loading TRACT experiment {CO.tract} from {CO.basedir}', 'green', bold=True))
+
     path = os.path.join(CO.basedir, f'{CO.tract}')
     # find vdlist in path
 
@@ -472,7 +474,6 @@ def tract_fit_Ra_Rb(CO):
         s.procs['zf'] = 2 * s.fid.shape[-1]
         # Apply and do FT
         if phase and s==Sa:
-            kz.print('reset fasi', c='red')
             s.procs['p0'] = 0
             s.procs['p1'] = 0
         s.process()
@@ -484,7 +485,7 @@ def tract_fit_Ra_Rb(CO):
         if phase:
 
             if s == Sa:
-                kz.print('prima', s.procs, c='cyan')
+                print(textcolor('Phase adjustment for TROSY spectrum - will be applied to anti-TROSY as well', 'yellow', bold=False))               
                 s.adjph()
             else:
                 s.adjph(p0=Sa.procs['p0'], p1=Sa.procs['p1'], pv=Sa.procs['pv'], update=False)
@@ -492,6 +493,10 @@ def tract_fit_Ra_Rb(CO):
         s.acqus['FnMODE'] = 'No'
         #s.abs_v2()
         if s==Sa:
+            if 'qfil' not in s.procs.keys():
+                print(textcolor('Selection of solvent peak for filtering TROSY spectrum - will be applied to anti-TROSY as well', 'yellow', bold=False))
+            else:
+                print(textcolor('Solvent peak filtering parameters already exist for TROSY spectrum - will be applied to anti-TROSY as well', 'yellow', bold=False))
             s.qfil()
         else:
             s.qfil(u=Sa.procs['qfil']['u'], s=Sa.procs['qfil']['s'])
@@ -540,6 +545,7 @@ def tract_fit_Ra_Rb(CO):
     else:
         xaxis = []
         if selectregion:
+            print(textcolor('Select the region of interest', 'yellow', bold=False))    
             signalregion = kz.gui.get_region(Sa.ppm_f2, Sa.rr[0])
         else:
             if CO.options['idp']:
@@ -656,13 +662,13 @@ def tract_compute_tau(B0, Ra, Rb, sigma_Ra, sigma_Rb, S2=0.9, r=1.02e-10, Deltas
     print('angle theta = {:.2f} degrees'.format(theta*180/np.pi))
     # all the averages use the same weights, w = (c/sigma_c)**2, so that c_avg == (Rb_avg - Ra_avg)/K exactly
     wc = weights_c(c, sigma_c)
-    N_eff = wc.sum()**2 / (wc**2).sum()
+    N_eff = round(wc.sum()**2 / (wc**2).sum())
     Rb_avg = np.average(Rb, weights=wc)
     Ra_avg = np.average(Ra, weights=wc)
     sigma_Rb_avg = np.average(sigma_Rb, weights=wc)
     sigma_Ra_avg = np.average(sigma_Ra, weights=wc)
     c_avg = np.average(c, weights=wc)
-    print(f'effective number of points in the averages: {N_eff:.1f} of {len(c)}')
+    print(f'effective number of points in the averages: {N_eff:.0f} of {len(c)}')
     eta_avg = (Rb_avg - Ra_avg)/2
     sigma_eta_avg = 0.5 * np.sqrt(sigma_Rb_avg**2 + sigma_Ra_avg**2)
     sigma_c_avg = np.abs(dc_deta) * sigma_eta_avg
@@ -760,13 +766,13 @@ def tract_compute_s2(B0, Ra, Rb, sigma_Ra, sigma_Rb, tau_slow, S2_slow = 0.15, t
 
     # same averaging as in tract_compute_tau
     wc = weights_c(c, sigma_c)
-    N_eff = wc.sum()**2 / (wc**2).sum()
+    #N_eff = round(wc.sum()**2 / (wc**2).sum())
     Rb_avg = np.average(Rb, weights=wc)
     Ra_avg = np.average(Ra, weights=wc)
     sigma_Rb_avg = np.average(sigma_Rb, weights=wc)
     sigma_Ra_avg = np.average(sigma_Ra, weights=wc)
     c_avg = np.average(c, weights=wc)
-    print(f'effective number of points in the averages: {N_eff:.1f} of {len(c)}')
+    #print(f'effective number of points in the averages: {N_eff:.0f} of {len(c)}')
     sigma_eta_avg = 0.5 * np.sqrt(sigma_Rb_avg**2 + sigma_Ra_avg**2)
     sigma_c_avg = np.abs(2 * dc_dRbRa) * sigma_eta_avg   # = sqrt(sigma_Rb**2 + sigma_Ra**2)/|K|
     dec_avg = 1e-3*sigma_c_avg
@@ -776,6 +782,8 @@ def tract_compute_s2(B0, Ra, Rb, sigma_Ra, sigma_Rb, tau_slow, S2_slow = 0.15, t
 
     print(textcolor(f'average Rb = {Rb_avg:.2f} s^-1 ± {sigma_Rb_avg:.2f} s^-1', 'blue', bold=False))
     print(textcolor(f'average Ra = {Ra_avg:.2f} s^-1 ± {sigma_Ra_avg:.2f} s^-1', 'blue', bold=False))
+    print(textcolor(f'average eta = {(Rb_avg - Ra_avg)/2:.2f} s^-1 ± {sigma_eta_avg:.2f} s^-1', 'blue', bold=False))
+    print(textcolor(f'average c = {c_avg:.2e} ± {sigma_c_avg:.2e}', 'blue', bold=False))
     print(textcolor(f'average S2 = {S2_average:.2f} ± {sigma_S2_average:.2f}', 'blue', bold=False))
     return S2, sigma_S2, S2_average, sigma_S2_average
 

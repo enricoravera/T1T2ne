@@ -1,0 +1,50 @@
+##TITLE= Audit trail, TopSpin 4.5.0
+##JCAMPDX= 5.01
+##ORIGIN= Bruker BioSpin GmbH & Co. KG
+##OWNER= ravera
+$$ /home/ravera/T1T2ne/relaxation_datasets/260324_Synu_t1t2ne/5/pdata/1/auditp.txt
+##AUDIT TRAIL=  $$ (NUMBER, WHEN, WHO, WHERE, PROCESS, VERSION, WHAT)
+(   1,<2026-03-25 17:45:19.632 +0100>,<nmrsu>,<av600.intranet.nmr>,<go4>,<TopSpin 3.8.0>,
+      <acquisition in progress>)
+(   2,<2026-03-25 17:45:52.973 +0100>,<nmrsu>,<av600.intranet.nmr>,<go4>,<TopSpin 3.8.0>,
+      <
+       started at 2026-03-25 17:45:19.633 +0100,
+       POWCHK enabled, PULCHK disabled,
+       terminated by command 'stop'
+       configuration hash MD5:
+       17 5F 78 B3 C1 CB 17 69 4D CE 8D 3E 04 5D D9 81>)
+(   3,<2026-03-25 17:46:06.894 +0100>,<nmrsu>,<av600.intranet.nmr>,<go4>,<TopSpin 3.8.0>,
+      <acquisition in progress>)
+(   4,<2026-03-25 18:08:39.911 +0100>,<nmrsu>,<av600.intranet.nmr>,<go4>,<TopSpin 3.8.0>,
+      <created by zg on data set with UUID '1e79bf32-286a-11f1-a76a-a0369f70191c'
+       started at 2026-03-25 17:46:06.894 +0100,
+       POWCHK enabled, PULCHK disabled,
+       completed at 2026-03-25 18:08:39.909 +0100
+
+       configuration hash MD5:
+       17 5F 78 B3 C1 CB 17 69 4D CE 8D 3E 04 5D D9 81
+       data hash MD5: 2K * 24
+       19 38 14 C2 F2 FA 09 B7 98 6C 80 F3 9F 06 20 80>)
+(   5,<2026-12-22T15:35:23.064+0100>,<ravera>,<dell>,<proc2d>,<TopSpin 4.5.0>,
+      <Start of raw data processing
+       xfb F2: SI = 4K BC_mod = 4 WDW = 4 SSB = 2 FT_mod = 6 PKNL = 1 PHC0 = 90 PHC1 = 0 F1: SI = 512 WDW = 4 SSB = 2 FT_mod = 6 FCOR = 0.5 PHC0 = 0 PHC1 = 0
+       fid data hash MD5: 2K * 24
+       19 38 14 C2 F2 FA 09 B7 98 6C 80 F3 9F 06 20 80
+       data hash MD5: 4K * 512
+       A7 69 0B CC 5D AB 0E 81 0C B3 61 FC E5 D9 2C D1>)
+(   6,<2026-12-22T15:35:23.309+0100>,<ravera>,<dell>,<apkm>,<TopSpin 4.5.0>,
+      <apkm, pseudo-2D mode
+       data hash MD5: 4K * 512
+       96 4E E2 9A 6E 0D 5C 2F 82 15 A3 9F 3D 25 AA A3>)
+(   7,<2026-12-22T15:35:23.516+0100>,<ravera>,<dell>,<proc2d>,<TopSpin 4.5.0>,
+      <abs1 F1: ABSG = 5 ABSF1 = 134.5016 ABSF2 = 99.49841
+       data hash MD5: 4K * 512
+       19 10 7E EF D0 40 54 2B 61 68 AC 0A 10 70 A0 23>)
+(   8,<2026-12-22T15:35:23.682+0100>,<ravera>,<dell>,<proc2d>,<TopSpin 4.5.0>,
+      <abs2 F2: ABSG = 5 ABSF1 = 12.71108 ABSF2 = -3.311085
+       data hash MD5: 4K * 512
+       05 0B 42 86 90 76 BB DE A1 FE 68 3E 17 7F 37 57>)
+##END=
+
+$$ hash MD5
+$$ 4C 13 B3 34 5D 58 CD 4C BF 6B 93 E4 B8 F5 3D B5

@@ -149,7 +149,7 @@ def interactive_setup(CO):
     iteration = 0
     while whilecontrol:
         print(textcolor(f'To achieve a reduction of the signal intensity of about {expectedratio*100:.0f}%, try setting d31 to ' + t1t2ne_utils.f4(T1_30), 'blue'))
-        expno = input(f'Please enter the experiment number for the T1 experiment once it is done (default is {refno+iteration+1}): ') or f'{refno+iteration+1}'
+        expno = input(f'Please enter the experiment number for the T1 experiment once it is done (default is {int(refno)+iteration+1}): ') or f'{int(refno)+iteration+1}'
         path_t1 = os.path.join(CO.basedir, expno)
         if not os.path.exists(path_t1):
             raise RuntimeError('The specified T1 experiment number does not exist in the base directory. Please make sure to acquire the T1 experiment and enter the correct number.')
@@ -207,7 +207,7 @@ def interactive_setup(CO):
     T2limit = t1t2ne_utils.T2max_duty_cycle(p30=p30, d21=d21)
     print(textcolor(f'With the chosen d21 and p30 values, the maximum CPMG block allowed by the duty cycle is {T2limit:.2f} s.', 'blue'))
     if T2max > T2limit:
-        print(textcolor(f'Alert: the longest CPMG block for a residual signal of {T2red*100:.0f}% is {T2max:.2f} s, which is likely too long for any equipment.', 'red', bold=True))
+        print(textcolor(f'Alert: the longest CPMG block for a residual signal of {CO.T2red*100:.0f}% is {T2max:.2f} s, which is likely too long for any equipment.', 'red', bold=True))
         print(textcolor(f'Setting the maximum CPMG block to {T2limit:.3f} s', 'yellow'))
         T2max = T2limit
         T2red = 1 - np.exp(-R2*T2max)
@@ -264,7 +264,7 @@ def interactive_setup(CO):
     while whilecontrol:
         T2red_30 = max(1 - np.exp(-R2ave*l1_30*d31*1e-6), T2red_max)
         print(textcolor(f'To achieve a reduction of the signal intensity of about {T2red_30*100:.0f}%, try setting l31 to {l1_30:.0f}', 'blue'))
-        expno = input(f'Please enter the experiment number for the T2 experiment once it is done (default is {refno+iteration+1}): ') or f'{refno+iteration+1}'
+        expno = input(f'Please enter the experiment number for the T2 experiment once it is done (default is {int(refno)+iteration+1}): ') or f'{int(refno)+iteration+1}'
         path_t2 = os.path.join(CO.basedir, expno)
         if not os.path.exists(path_t2):
             raise RuntimeError('The specified T2 experiment number does not exist in the base directory. Please make sure to acquire the T2 experiment and enter the correct number.')
@@ -299,22 +299,23 @@ def interactive_setup(CO):
         iteration += 1
     
     print(textcolor(f'Convergence achieved for T2 estimation. Estimated $R2_{{ave}}$ is {R2_ave:.2f} s.', 'green'))
-    T2max = -np.log(T2red)/R2_ave
+    T2max = -np.log(CO.T2red)/R2_ave
     nmax = int(T2max/(d31*1e-6))
     if T2max > T2limit:
-        print(textcolor(f'Alert: the longest CPMG block for a residual signal of {T2red*100:.0f}% is {T2max:.2f} s, which is likely too long for any equipment.', 'red', bold=True))
+        print(textcolor(f'Alert: the longest CPMG block for a residual signal of {CO.T2red*100:.0f}% is {T2max:.2f} s, which is likely too long for any equipment.', 'red', bold=True))
         print(textcolor(f'Setting the maximum CPMG block to {T2limit:.3f} s', 'yellow'))
         T2max = T2limit
         T2red = 1 - np.exp(-R2*T2max)
+        CO.T2red = T2red
         print(textcolor(f'With this maximum CPMG block, the expected residual signal is {T2red*100:.0f}%.', 'yellow', bold=True))
 
         if CO.options['large']:
             print(textcolor('You chose the "large" sequence, which is optimized for short T2 times, this option will be disabled.', 'yellow', bold=True))
             CO.options['large'] = False
-
+    
     #print(f'd21 = {d21} us, p30 = {p30} us, cpmgblock = {d31} us')
     print('\n')
-    print(textcolor(f'The longest CPMG block for T2 for a residual signal of {T2red*100:.0f}% should be {T2max:.2f} s, with {nmax} loops.' , 'default', bold=True)) #grassetto
+    print(textcolor(f'The longest CPMG block for T2 for a residual signal of {CO.T2red*100:.0f}% should be {T2max:.2f} s, with {nmax} loops.' , 'default', bold=True)) #grassetto
     print(textcolor('Check if this is too long for your equipment before running the experiment', 'red')) #rosso
     if nT2 > nmax:
         print(textcolor(f'Warning: the number of increments you chose for the CPMG experiment is {nT2}, which is more than the recommended number of loops {nmax} for a longest CPMG block of {T2max:.2f} s. The list will contain duplicates.', 'yellow')) #giallo

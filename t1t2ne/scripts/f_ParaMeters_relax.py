@@ -304,7 +304,7 @@ def rotational_taue(g, B, tauv, A=None, I=None):
     
     """
 
-    ge = constants.physical_constants['electron g factor'][0]
+    ge = np.abs(constants.physical_constants['electron g factor'][0])
     if isinstance(g, (int, float, np.integer, np.floating)):
         bigDeltag = np.abs(g - ge)
         smalldeltag = 0
@@ -363,8 +363,8 @@ def rotational_taue(g, B, tauv, A=None, I=None):
     R1e = 0
     R2e = 0
     for mI, ka in enumerate(ka1list):
-        k1 = (2./5.)*(1/constants.hbar**2)*(kg + ka - kclist[mI])
-        k2 = (2./5.)*(1/constants.hbar**2)*((4./3.)*kg + ka2list[mI] -(4./3.)*kclist[mI])
+        k1 = (1/constants.hbar**2)*(kg + ka - kclist[mI])
+        k2 = (1/constants.hbar**2)*((4./3.)*kg + ka2list[mI] -(4./3.)*kclist[mI])
         R1e += k1*J_omegas_v
         R2e += 0.5*(k2*J_0_v+k1*J_omegas_v)
         #print(k1, k2, kg, ka, kclist[mI])

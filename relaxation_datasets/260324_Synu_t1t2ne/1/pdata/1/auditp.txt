@@ -1,0 +1,44 @@
+##TITLE= Audit trail, TopSpin 3.8.0
+##JCAMPDX= 5.01
+##ORIGIN= Bruker BioSpin GmbH
+##OWNER= nmrsu
+$$ /opt/DATASETS/data/nmrsu/nmr/260324_Synu_t1t2ne/1/pdata/1/auditp.txt
+##AUDIT TRAIL=  $$ (NUMBER, WHEN, WHO, WHERE, PROCESS, VERSION, WHAT)
+(   1,<2026-03-25 16:13:58.416 +0100>,<nmrsu>,<av600.intranet.nmr>,<proc1d>,<TopSpin 3.8.0>,
+      <Start of raw data processing
+       efp LB = 5 FT_mod = 6 PKNL = 1 PHC0 = 23.37237 PHC1 = 0 SI = 32K 
+       data hash MD5: 32K
+       8C 4C BA FD 90 52 18 6E F1 2C F6 DA 1F DD 95 8A>)
+(   2,<2026-03-25 16:13:58.833 +0100>,<nmrsu>,<av600.intranet.nmr>,<proc1d>,<TopSpin 3.8.0>,
+      <Start of raw data processing
+       efp LB = 5 FT_mod = 6 PKNL = 1 PHC0 = 23.37237 PHC1 = 0 SI = 32K 
+       data hash MD5: 32K
+       8C 4C BA FD 90 52 18 6E F1 2C F6 DA 1F DD 95 8A>)
+(   3,<2026-03-25 16:14:03.238 +0100>,<nmrsu>,<av600.intranet.nmr>,<proc1d>,<TopSpin 3.8.0>,
+      <apks 
+       data hash MD5: 32K
+       93 65 CA 1B 51 F0 EE B1 59 2A 7E E0 C9 15 54 D9>)
+(   4,<2026-03-25 16:14:16.378 +0100>,<nmrsu>,<av600.intranet.nmr>,<proc1d>,<TopSpin 3.8.0>,
+      <Start of raw data processing
+       efp LB = 5 FT_mod = 6 PKNL = 1 PHC0 = 12.10667 PHC1 = 0 SI = 32K 
+       data hash MD5: 32K
+       9E 04 EE 7D 39 74 52 D1 2A 89 03 22 88 35 13 5E>)
+(   5,<2026-03-25 16:15:21.412 +0100>,<nmrsu>,<av600.intranet.nmr>,<proc1d>,<TopSpin 3.8.0>,
+      <Start of raw data processing
+       efp LB = 5 FT_mod = 6 PKNL = 1 PHC0 = 12.10667 PHC1 = 0 SI = 32K 
+       data hash MD5: 32K
+       13 97 CC 11 96 DD 8B 9E CB 44 77 19 21 32 EF B8>)
+(   6,<2026-03-25 16:15:36.183 +0100>,<nmrsu>,<av600.intranet.nmr>,<proc1d>,<TopSpin 3.8.0>,
+      <Start of raw data processing
+       efp LB = 5 FT_mod = 6 PKNL = 1 PHC0 = 12.10667 PHC1 = 0 SI = 32K 
+       data hash MD5: 32K
+       A5 67 C3 AE 6C 5D 8F 30 A4 FE 70 34 F5 43 2F 10>)
+(   7,<2026-03-25 16:15:51.315 +0100>,<nmrsu>,<av600.intranet.nmr>,<proc1d>,<TopSpin 3.8.0>,
+      <Start of raw data processing
+       efp LB = 5 FT_mod = 6 PKNL = 1 PHC0 = 12.10667 PHC1 = 0 SI = 32K 
+       data hash MD5: 32K
+       77 82 69 07 4A DC 57 27 23 66 1E A1 6C B2 14 FE>)
+##END=
+
+$$ hash MD5
+$$ 24 4E D1 C5 EA 83 08 2B 6A 3C E6 81 2A FA 79 12

@@ -1,0 +1,46 @@
+
+New TopShim run:
+
+version = topshim 2.4.0
+date = 2026-03-25
+time = 16:12:19.173
+command = topshim  z6off 1d optsolvent coil=1H tuneboff tuneaxyz
+
+FINE SHIMMING
+
+Parameters:
+
+probe = Z855801_0023
+solvent = H2O+D2O
+shim nucleus = 1H
+nucleus optimised for = 1H
+o1p (from lock) = 4.70 ppm
+
+Results:
+
+
+1D Shimming:
+Iteration  1: LSQ Before= 0.501 Hz, Target= 0.299 Hz, After= 0.268 Hz
+Shim succeeded
+
+Lineshape quality factor (1D spectrum, spinning) =  0.268 Hz (FWHM = 0.16 Hz)
+
+
+Performing tune after shimming
+tune lock level increase = 1.0
+
+shim changes: 
+Z	-115
+Z2	-1
+Z3	-32
+Z4	+75
+Z5	+354
+X	-38
+Y	+9
+
+duration = 1 min 26 sec
+completed successfully
+finished Wed Mar 25 16:13:43 2026
+
+
+========================================================================

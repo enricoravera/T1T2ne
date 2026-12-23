@@ -1,0 +1,41 @@
+##TITLE= Audit trail, TopSpin 4.5.0
+##JCAMPDX= 5.01
+##ORIGIN= Bruker BioSpin GmbH & Co. KG
+##OWNER= ravera
+$$ /home/ravera/T1T2ne/relaxation_datasets/260324_Synu_t1t2ne/11/pdata/1/auditp.txt
+##AUDIT TRAIL=  $$ (NUMBER, WHEN, WHO, WHERE, PROCESS, VERSION, WHAT)
+(   1,<2026-03-25 23:12:58.228 +0100>,<nmrsu>,<av600.intranet.nmr>,<go4>,<TopSpin 3.8.0>,
+      <acquisition in progress>)
+(   2,<2026-03-25 23:14:21.022 +0100>,<nmrsu>,<av600.intranet.nmr>,<go4>,<TopSpin 3.8.0>,
+      <created by zg on data set with UUID 'c7bd4802-2897-11f1-a0c1-a0369f70191c'
+       started at 2026-03-25 23:12:58.228 +0100,
+       POWCHK enabled, PULCHK disabled,
+       completed at 2026-03-25 23:14:21.020 +0100
+
+       configuration hash MD5:
+       17 5F 78 B3 C1 CB 17 69 4D CE 8D 3E 04 5D D9 81
+       data hash MD5: 2K
+       B2 88 CF BC 84 4D F0 B2 2F 18 A0 03 92 B6 F5 69>)
+(   3,<2026-12-22T14:02:00.024+0100>,<ravera>,<dell>,<proc1d>,<TopSpin 4.5.0>,
+      <Start of raw data processing
+       em BC_mod = 4 LB = 0.3 SI = 4K
+       fid data hash MD5: 2K
+       B2 88 CF BC 84 4D F0 B2 2F 18 A0 03 92 B6 F5 69
+       data hash MD5: 4K
+       D8 0B 7C 9F 72 0D 63 D1 8B 92 FB 28 34 5B 8B 57>)
+(   4,<2026-12-22T14:02:00.031+0100>,<ravera>,<dell>,<proc1d>,<TopSpin 4.5.0>,
+      <ft FT_mod = 6 PKNL = 1 SI = 4K
+       data hash MD5: 4K
+       85 3B 02 30 9A 22 ED C3 07 A7 72 21 A0 24 9C C6>)
+(   5,<2026-12-22T14:02:00.050+0100>,<ravera>,<dell>,<proc1d>,<TopSpin 4.5.0>,
+      <apk
+       data hash MD5: 4K
+       62 16 9D 62 B0 76 CC A5 69 7E A8 BC 2A 6F 6A C7>)
+(   6,<2026-12-22T14:02:00.056+0100>,<ravera>,<dell>,<proc1d>,<TopSpin 4.5.0>,
+      <abs n ABSG = 5
+       data hash MD5: 4K
+       18 D8 FD 94 7F DA 28 C9 BD 9C 55 A2 C0 DA A7 2F>)
+##END=
+
+$$ hash MD5
+$$ 9A 03 20 84 C6 2A A7 BB B0 D5 AA 87 90 93 D2 82

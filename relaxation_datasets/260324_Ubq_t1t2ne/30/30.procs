@@ -1,1 +1,24 @@
-{'wf': {'mode': ['em'], 'ssb': [2], 'lb': [np.float64(9.390024038461558)], 'gb': [0.1], 'lb_gm': [0], 'gb_gm': [0.1], 'gc': [0], 'sw': np.float64(9615.3846)}, 'zf': 2048, 'fcor': 0.5, 'tdeff': 0, 'p0': np.float64(-15.0), 'p1': np.float64(0.0), 'pv': np.float64(4.7), 'basl_c': None, 'cal': 0}
+basl_c: null
+cal: 0
+fcor: 0.5
+p0: 270.0
+p1: 0.0
+pv: 4.7
+tdeff: 0
+wf:
+  gb:
+  - 0.1
+  gb_gm:
+  - 0.1
+  gc:
+  - 0
+  lb:
+  - 9.390024038461558
+  lb_gm:
+  - 0
+  mode:
+  - em
+  ssb:
+  - 2
+  sw: 9615.3846
+zf: 2048
